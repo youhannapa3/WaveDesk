@@ -35,10 +35,59 @@ jobs:
           Copy-Item dist/WaveDesk.exe portable/
           Copy-Item LICENSE portable/
 
-      - name: Upload test executable
+      - name: Collect third-party licenses
+        shell: python
+        run: |
+          import sys
+          import shutil
+          import importlib.metadata as metadata
+          from pathlib import Path
+
+          output = Path("portable/Third-Party-Licenses")
+          output.mkdir(parents=True, exist_ok=True)
+
+          inventory = []
+          for dist in metadata.distributions():
+              name = dist.metadata["Name"]
+              version = dist.version
+              inventory.append(f"{name}=={version}")
+              for file in dist.files or []:
+                  filename = file.name.lower()
+                  if any(word in filename for word in (
+                      "license", "licence", "copying",
+                      "notice", "copyright"
+                  )):
+                      source = Path(dist.locate_file(file))
+                      if source.is_file():
+                          target = output / name / str(file)
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(source, target)
+
+          root = Path(sys.base_prefix)
+          for source in root.glob("LICENSE*"):
+              if source.is_file():
+                  target = output / "Python" / source.name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(source, target)
+
+          for source in (root / "tcl").rglob("*"):
+              if source.is_file() and any(
+                  word in source.name.lower()
+                  for word in ("license", "licence", "copying", "notice")
+              ):
+                  target = output / "Tcl-Tk" / source.relative_to(root / "tcl")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(source, target)
+
+          (output / "Dependencies.txt").write_text(
+              "\n".join(sorted(inventory)),
+              encoding="utf-8"
+          )
+
+      - name: Upload portable package
         uses: actions/upload-artifact@v4
         with:
-          name: WaveDesk-Portable-Test
+          name: WaveDesk-Portable
           path: portable/
           if-no-files-found: error
           retention-days: 7
