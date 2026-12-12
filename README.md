@@ -114,7 +114,7 @@ If the visualizer is not reacting to audio:
 
 - Make sure audio is playing through your default Windows output device.
 - Check whether fullscreen suspension is active.
-- Restart WaveDesk after changing audio output devices.
+- Allow a few seconds for WaveDesk to follow a new default output device.
 
 Error logs can be found at:
 
@@ -146,7 +146,20 @@ Every bit of feedback helps.
 
 WaveDesk is released under the [MIT License](LICENSE).
 
-Third-party dependencies retain their respective licenses.
+Third-party dependencies retain their respective licenses. WaveDesk uses pystray 0.19.5 under LGPLv3. The portable package includes its source, notices and instructions for rebuilding with a modified library in Third-Party-Licenses.
+
+## Building 1.1.1
+
+On Windows x64 with Python 3.13.17 and Tk, run these commands from this source folder in PowerShell.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r build-requirements.txt
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --onefile --windowed --name WaveDesk --version-file version.txt --icon assets/WaveDesk.ico --collect-data soundcard --hidden-import pystray._win32 WaveDesk.pyw
+.\.venv\Scripts\python.exe package.py
+```
+
+Run `WaveDesk.exe --self-test` for an offline check. Add `--check-audio` to exercise the Windows default output. Exit code zero indicates success. The source installer requires the Python launcher and Python 3.13. The portable ZIP needs neither.
 
 ---
 
@@ -159,3 +172,4 @@ Your music. Your desktop. Your style.
 Made with passion for desktop customization.
 
 </div>
+

@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 settings.json
 error.log
+
+build/
+dist/
+portable/
+*.spec
+

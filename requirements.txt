@@ -1,4 +1,7 @@
-numpy>=2.2,<3
-soundcard>=0.4.4,<0.5
-pystray>=0.19,<0.20
-Pillow>=11,<14
+numpy==2.5.5
+SoundCard==0.4.6
+pystray==0.19.5
+Pillow==13.0.0
+cffi==2.1.1
+pycparser==3.12
+six==1.17.0
