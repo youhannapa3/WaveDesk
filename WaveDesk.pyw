@@ -304,18 +304,22 @@ def visibility():
     root.after(250,visibility)
 root.after(0,visibility)
 was_blank=False
+last_audio=time.monotonic()
 
 def tick():
-    global levels,was_blank
+    global levels,was_blank,last_audio
     while not actions.empty():
         actions.get()()
         if stop.is_set(): return
     if not active.is_set():
         if not was_blank: canvas.delete('all')
-        was_blank=True; levels.fill(0)
+        was_blank=True; levels.fill(0); last_audio=time.monotonic()
         root.after(250,tick); return
     levels=np.where(latest>levels,levels*.35+latest*.65,levels*.84+latest*.16)
-    blank=cfg['locked'] and cfg['hide_silence'] and (not active.is_set() or float(np.max(levels))<=0.008)
+    now=time.monotonic()
+    if float(np.max(latest)) > 0.001:
+        last_audio=now
+    blank=cfg['locked'] and cfg['hide_silence'] and now-last_audio>=3.0
     if blank:
         if not was_blank: canvas.delete('all')
         was_blank=True
@@ -323,21 +327,19 @@ def tick():
     was_blank=False
     w=canvas.winfo_width(); h=canvas.winfo_height(); canvas.delete('all')
     # Smooth, centered spectrum-driven waveform with tapered ends.
-    if float(np.max(levels)) > 0.008 and cfg['visual']=='Waveform':
+    if cfg['visual']=='Waveform':
         envelope=np.interp(T,GRID,levels)
         envelope=np.convolve(np.pad(envelope,(4,4),mode='edge'),KERNEL,mode='valid')
         wave=CARRIER*envelope
         coords=np.column_stack((4+T*max(1,w-8),h/2+wave*max(1,h-12)*0.48)).ravel().tolist()
         canvas.create_line(*coords,fill=cfg['color'],width=2,smooth=True,splinesteps=4,capstyle='round',joinstyle='round')
-    elif float(np.max(levels)) > 0.008:
+    else:
         for i,v in enumerate(np.interp(np.linspace(0,1,48),GRID,levels)):
             x=4+(i+.5)*max(1,w-8)/48; length=max(2,float(v)*(h-12)); col=cfg['color']; thick=max(1,min(5,w/150))
             if cfg['visual']=='Floating dots':
                 for j in range(int(length/7)+1): canvas.create_oval(x-1.5,h-5-j*7-1.5,x+1.5,h-5-j*7+1.5,fill=col,outline='')
             else:
                 y=h/2 if cfg['visual']=='Symmetrical spectrum' else h-5; canvas.create_line(x,y-length/2 if cfg['visual']=='Symmetrical spectrum' else y-length,x,y+length/2 if cfg['visual']=='Symmetrical spectrum' else y,fill=col,width=thick,capstyle='round')
-    elif not cfg['locked']:
-        canvas.create_line(4,h/2,w-4,h/2,fill=cfg['color'],width=2)
     if not cfg['locked']:
         canvas.create_rectangle(1,1,w-2,h-2,outline=cfg['color']); canvas.create_text(w/2,10,text='Drag center to move • Drag edges to resize',fill=cfg['color'])
         x0,y0=root.winfo_x(),root.winfo_y()
