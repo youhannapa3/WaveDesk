@@ -27,13 +27,18 @@ jobs:
 
       - name: Build standalone EXE
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name WaveDesk --collect-all soundcard --hidden-import pystray._win32 WaveDesk.pyw
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name WaveDesk --icon assets/WaveDesk.ico --collect-all soundcard --hidden-import pystray._win32 WaveDesk.pyw
+
+      - name: Prepare portable package
+        run: |
+          New-Item -ItemType Directory -Path portable -Force
+          Copy-Item dist/WaveDesk.exe portable/
+          Copy-Item LICENSE portable/
 
       - name: Upload test executable
         uses: actions/upload-artifact@v4
         with:
           name: WaveDesk-Portable-Test
-          path: |
-            dist/WaveDesk.exe
-            LICENSE
+          path: portable/
+          if-no-files-found: error
           retention-days: 7
