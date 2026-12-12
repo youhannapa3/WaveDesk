@@ -82,9 +82,8 @@ Getting started takes just a few simple steps.
 
 1. Download **WaveDesk-Portable.zip** from the [latest release](https://github.com/youhannapa3/WaveDesk/releases/latest).
 2. Extract the ZIP to your preferred location.
-3. Close any previous WaveDesk instance.
-4. Double-click **WaveDesk.exe**.
-5. Play your favorite music and enjoy.
+3. Double-click **WaveDesk.exe**.
+4. Play your favorite music and enjoy.
 
 No installation. No complicated setup. Just plug and play.
 
