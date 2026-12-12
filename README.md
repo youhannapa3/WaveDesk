@@ -1,14 +1,13 @@
-
-<div align="center">
+ <div align="center">
 
 # WaveDesk
 
 **Sound meets desktop.**
 
-A sleek, customizable desktop audio visualizer for Windows.
+Bring your desktop to life with customizable audio-reactive visuals.
 
 ![Windows](https://img.shields.io/badge/Windows-11-0078D4?style=for-the-badge&logo=windows)
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Plug & Play](https://img.shields.io/badge/Plug%20%26-Play-8055BD?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![FPS](https://img.shields.io/badge/Up%20to-60%20FPS-9B72CF?style=for-the-badge)
 
@@ -16,7 +15,11 @@ A sleek, customizable desktop audio visualizer for Windows.
 
 *Promotional concept illustration. Actual interface and visuals may differ.*
 
-[Explore Features](#features) • [Installation](#installation) • [About](#why-i-built-wavedesk)
+[![Download WaveDesk](https://img.shields.io/badge/Download-WaveDesk-8055BD?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/youhannapa3/WaveDesk/releases/latest)
+
+**Download. Launch. Make it yours.**
+
+[Explore Features](#features) • [Quick Start](#quick-start) • [About](#why-i-built-wavedesk)
 
 </div>
 
@@ -51,13 +54,14 @@ No subscriptions. No unnecessary clutter. Just your music, your desktop, and you
 
 ## Features
 
+- **Plug & Play** — Download, extract and launch.
 - **Fully customizable** — Adjust colors, sensitivity, width and height.
 - **Transparent desktop visuals** — Designed to complement your wallpaper.
 - **Four visualization styles** — Find the perfect look for your setup.
 - **Up to 60 FPS** — Choose between 15, 30 and 60 FPS rendering targets.
 - **Gaming-friendly** — Optional automatic suspension during fullscreen or maximized applications.
 - **Smart alignment** — Center snapping and alignment guides.
-- **Move and resize** — Position the visualizer wherever you want.
+- **Move and resize** — Position the visualizer to suit your desktop.
 - **Modern dark settings panel** — Customize everything from the system tray.
 - **Automatic startup** — Optionally launch with Windows.
 - **Saved preferences** — Keep your personalized setup.
@@ -72,35 +76,21 @@ WaveDesk is designed to minimize unnecessary background activity, with adjustabl
 
 Actual resource usage depends on your hardware, visualization style, widget size and selected frame rate.
 
-## Installation
+## Quick Start
 
-### Requirements
+Getting started takes just a few simple steps.
 
-- Windows 11
-- Python 3.13
-- Internet connection for the initial installation
+1. Download **WaveDesk-Portable.zip** from the [latest release](https://github.com/youhannapa3/WaveDesk/releases/latest).
+2. Extract the ZIP to your preferred location.
+3. Close any previous WaveDesk instance.
+4. Double-click **WaveDesk.exe**.
+5. Play your favorite music and enjoy.
 
-### Getting started
+No installation. No complicated setup. Just plug and play.
 
-1. Download and install [Python 3.13](https://www.python.org/downloads/windows/).
-2. Download WaveDesk from the [Releases page](https://github.com/youhannapa3/WaveDesk/releases) once a release is available.
-3. Extract the downloaded ZIP file.
-4. Close any previous WaveDesk instance.
-5. Double-click `Install.bat`.
-6. Launch WaveDesk using its desktop shortcut.
+### System Requirements
 
-The installer handles the required Python dependencies in an isolated environment.
-
-Administrator permissions should not be necessary.
-
-### Manual installation
-
-Alternatively, open a terminal inside the extracted WaveDesk folder and run:
-
-```bash
-py -3.13 -m pip install -r requirements.txt
-py -3.13 WaveDesk.pyw
-```
+- Windows 11 (64-bit)
 
 ## Make it yours
 
@@ -131,19 +121,19 @@ Error logs can be found at:
 
 `%LOCALAPPDATA%\WaveDesk\error.log`
 
-## Uninstallation
+## Removing WaveDesk
 
-Exit WaveDesk and run `Uninstall.bat` from the extracted folder.
+Disable automatic startup if enabled, exit WaveDesk through the system tray and delete the extracted portable folder.
 
-Your saved preferences are retained.
+Saved preferences may remain on your computer.
 
 ## Project status
 
-WaveDesk is currently an initial release candidate undergoing final Windows installation and runtime testing.
+WaveDesk is an independently developed open-source project.
 
 Feedback, bug reports and feature suggestions are welcome.
 
-When reporting an issue, please include your Windows version, Python version, audio device and steps to reproduce the problem. Remove personal information from any shared logs.
+When reporting an issue, please include your WaveDesk version, Windows version, audio device and steps to reproduce the problem. Remove personal information from any shared logs.
 
 ## Support the project
 
